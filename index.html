@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Vampire 🩷</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Aladin&family=Courgette&family=Poppins:wght@400;500&family=Rancho&display=swap" rel="stylesheet">
+
+<style>
+*{-webkit-tap-highlight-color:transparent}
+
+:root{
+    --bg1:#ff9acb;
+    --bg2:#ff69b4;
+    --btn:#ff2f92;
+    --text:#fff;
+}
+
+body.dark{
+    --bg1:#2b000f;
+    --bg2:#5a001e;
+    --btn:#ff4d9d;
+}
+
+body{
+    margin:0;
+    font-family:Caveat,sans-serif;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:var(--text);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+    transition:background .6s;
+}
+
+.page{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    width:100%;
+    height:100%;
+}
+.page.active{display:flex}
+
+h1{font-size:2.2em;margin-bottom:10px;max-width:90%}
+h2{font-size:1.4em}
+p{font-size:.9em;color:#ffd1e8}
+
+h1 { font-family: 'Aladin', cursive; font-weight: normal; }
+h2 { font-family: 'Courgette', cursive; }
+p { font-family: 'Poppins', sans-serif; }
+button { font-family: 'Poppins', sans-serif; font-weight: bold; }
+
+.red-text{color:#ff2e2e;font-weight:bold}
+
+img{
+    max-width:80vw;
+    border-radius:14px;
+    margin:15px 0;
+}
+
+.buttons{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+button{
+    padding:14px 28px;
+	font-family:'Poppins', sans-serif;
+    font-weight:bold;
+    font-size:1em;
+    min-width:220px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{transform:scale(1.1)}
+
+.btn-pink{background:var(--btn);color:#fff}
+.btn-green{background:#2ecc71;color:#fff}
+.btn-gray{background:#555;color:#fff}
+
+.big{transform:scale(1.6)}
+.bigger{transform:scale(2)}
+
+.names{
+    font-size:.95em;
+    line-height:1.5;
+    color:#ffe6f2;
+}
+
+.toggle{
+    position:fixed;
+    top:15px;
+    right:15px;
+    background:#00000055;
+    color:#fff;
+    border-radius:20px;
+    padding:8px 14px;
+    font-size:.8em;
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+opacity:.9;
+pointer-events:none;
+text-shadow:0 0 8px rgba(255,255,255,0.6);
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+from{transform:translateY(0)}
+to{transform:translateY(-110vh);opacity:0}
+}
+
+@media(max-width:480px){
+    h1{font-size:1.8em}
+    h2{font-size:1.2em}
+    button{font-size:.95em}
+}
+</style>
+</head>
+
+<body>
+
+<div class="toggle" onclick="toggleDark()">🩸 Vampire Mode</div>
+
+<!-- PASSWORD PAGE -->
+<div class="page active" id="lock">
+<h1>Enter The Password Madam!! 🗝️</h1>
+<p>(Guess What?😏 -- It's a very easy date)</p>
+<input id="pass" type="password" placeholder="DD MM YYYY"
+style="padding:12px;border-radius:10px;border:none;text-align:center;">
+<div class="buttons">
+<button class="btn-pink" onclick="unlock()">Enter</button>
+</div>
+</div>
+
+<!-- ... keep all your other pages intact ... -->
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Fallback play button for iPhone autoplay -->
+<button id="playMusicBtn" style="display:none; position:fixed;top:10px;right:10px;padding:10px 15px;">Play Music 🎵</button>
+
+<script>
+
+<!-- INTRO PAGE AFTER PASSWORD -->
+<div class="page" id="intro">
+<h1>Hello Little Vampire 👋</h1>
+<img src="https://media.giphy.com/media/vL8jVjKkqbVh2qdFj0/giphy.gif">
+<p style="font-size:1em; font-family: 'Rancho', cursive; font-weight: bold;">
+BTW Vampire! Yk?<br>
+you can try the "🩸 Vampire Mode" too,<br>
+At  top there is a button<br>
+tap that 👆 okay?
+</p>
+
+<div class="buttons">
+<button class="btn-pink" onclick="go('p1')">Send Hello to the Dumbhead</button>
+</div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+<h1>Gorgeousouras?</h1>
+
+<h2>
+Are You The Most Loveable <br>
+Most Charming & Most Edible<br>
+Most Bitable & Most Magnetic<br>
+Most Gorgeously-Pretty, Baby-Vampire Ever and Ever and Ever On Earth??
+</h2>
+<img src="https://media4.giphy.com/media/NBs1mJNW8qCPrsauIN/giphy.gif">
+<p class="red-text">👇 You can try to tap the "NO" Button, only If You Dare! Hmmuhhh! 👇</p>
+<div class="buttons">
+<button class="btn-gray" onclick="go('p2')">NO</button>
+<button class="btn-pink" onclick="go('psp')">YES</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<h1>WTH!! How Dare You Press The "NO"??? HUH???</h1>
+<img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3FqMnlodGxxMGF0NW1na2RyODQ4ZGtvNG10c25lOGFmeGltdzRuMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/aHFgDHucMrnPrXOQYl/giphy.gif">
+<p class="red-text">Let's Try Again 🔪</p>
+<div class="buttons">
+<button class="btn-pink" onclick="go('ps')">Try Again</button>
+</div>
+</div>
+
+<!-- PAGE Repeat -->
+<div class="page" id="ps">
+<h1>Gorgeousouras?</h1>
+
+<h2>
+    Are You The Most Loveable <br>
+    Most Charming & Most Edible<br>
+    Most Bitable & Most Magnetic<br>
+    Most Gorgeously-Pretty, Baby-Vampire Ever and Ever and Ever On Earth??
+</h2>
+<img src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyNnZ6YWp4cTBrNWRzZDJxcDRvbTE2aTYyZTdtcTh4OWR3enFkMDl0ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/fijBLKqIQo4H6/giphy.gif">
+<p class="red-text">Now tap "YES" 👇 - 🔪🔪🔪</p>
+<div class="buttons">
+<button class="btn-gray" onclick="go('ps2')">NO</button>
+<button class="btn-pink" onclick="go('psp')">YES</button>
+</div>
+</div>
+
+<!-- PAGE Repeat 3 -->
+<div class="page" id="ps2">
+<h1>Gorgeousouras?</h1>
+
+<h2>
+    Are You The Most Loveable <br>
+    Most Charming & Most Edible<br>
+    Most Bitable & Most Magnetic<br>
+    Most Gorgeously-Pretty, Baby-Vampire Ever and Ever and Ever On Earth??
+</h2>
+<img src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUybGdzbmZreWd6enA3djc4cmIycHg4cHVneHNsMzJ2cTJqbXMxbHYzdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/GAXXHdS0zXawVLOJLY/giphy.gif">
+<p class="red-text">WTH!😡You Clicked "No" Again???<br>
+Now you got only option left huhh!!<br>
+Tap the "YES" rn 👇 - 🔪🔪🔪</p>
+<div class="buttons">
+<button class="btn-pink" onclick="go('psp')">YES</button>
+</div>
+</div>
+
+<!-- PAGE SPCL -->
+<div class="page" id="psp">
+<h1>Good Girl - Awwwwww </h1>
+
+<img src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUycHllMHBsamFzZjF3Zm9uMWRycnhyOHMxNzg1dDcxOXBvMXFkbDFtZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/JLOMjK4cg9ZmAULkQz/giphy.gif">
+
+<div class="buttons">
+<button class="btn-pink" onclick="go('p3')">Next😋😛😘</button>
+</div>
+
+</div>
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+    <h1>Hey Vampire - Butterfly!!<br>
+        Are You MY BABY ???? 👉👈🥺</h1>
+    <div class="buttons">
+        <button class="btn-gray" onclick="go('p3a')">Ehhh I've Doubts<br>
+            so what about "No"?</button>
+        <button class="btn-pink" onclick="go('p4')">Undoubtedly Yesss!!<br>
+            I'm Your BABY</button>
+    </div>
+</div>
+
+<!-- PAGE 3 sp (NOW OUTSIDE) -->
+<div class="page" id="p3a">
+    <h1>Hey Vampire - Butterfly!!<br>
+        Are You MY BABY ???? 👉👈🥺</h1>
+    <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2Z2b2Z5bzU4OHRleDVkdWRmaXAzYjV0MWd3ODN1NTk0OHU1d2xwMiZlcD12MV9pbnRlcm5hbF9naWQmY3Q9Zw/RFEBh5oGxGmft4pNQw/giphy.gif">
+
+<p style="font-size:1em; font-family: 'Rancho', cursive; font-weight: bold;">
+You tapped on No again? nahh??<br>
+so now as a punishment!! you got only one option here!!😠👇
+</p>
+
+    
+    <div class="buttons">
+        <button class="btn-pink" onclick="go('p3b')">Undoubtedly Yesss!!<br>
+            I'm Your BABY</button>
+    </div>
+</div>
+
+<!-- PAGE 3 sp (NOW OUTSIDE 2) -->
+<div class="page" id="p3b">
+    <h1>Awwww Babyyyyyyy Now I'm choosen<br>
+        I've something to tell you<br>
+        Do you wanna know?
+        </h1>
+    <img src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyMWtxaXg5enJzZzNsZ3oxeHpmMHlydjMzZTJqcGRmYnlnaGQzdXM1NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/cKzxbcOTpApGQMzX1T/giphy.gif">
+
+<p style="font-size:1em; font-family: 'Rancho', cursive; font-weight: bold;">
+Tap the below button👇🤫
+</p>
+
+    
+    <div class="buttons">
+        <button class="btn-pink" onclick="go('p4')">Yes What it is??</button>
+    </div>
+</div>
+
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<h1>I Love You My Baby</h1>
+<div class="names">
+    You are....<br>
+    My Baby<br>
+My Vampire | My Butterfly<br>
+My Sunshine | My Shona<br>
+My Sunflower | My Lily<br>
+My Weasel | My Otter<br>
+My Billi Ki Bacchi<br>
+My Orange Cat<br>
+My White Cat<br>
+My Smile | My Peace<br>
+My Sweetheart | Apple Of My Eyes<br>
+My Archive Box<br>
+My Home<br>
+My Everythinggg....
+</div>
+<h2>So! Do You Love Me???</h2>
+<div class="buttons">
+<button class="btn-pink" onclick="go('p5')">YES I LOVE YOU😋</button>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+<h1>Now tell me!!<br>
+Do you wish to stay with me??</h1>
+<img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWM3cHdodWh2NG1kZmZoamwzOW1qYm1ka3dnZjBwcjJnMjF2YnpvaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/T7fVPrsF8TYMQTF9VJ/giphy.gif">
+<div class="buttons">
+<button class="btn-pink" onclick="go('p6')">Yes</button>
+</div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+<h1>Sure?<br>
+You wanna stay with me FOREVER???</h1>
+<div class="buttons">
+<button class="btn-pink big" onclick="go('p7')">Yes Baby</button>
+</div>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="p7">
+<h1>WARNING: I'm totally cracked and crazy 😳<br>You sure you wanna stay with me FOREVER?</h1>
+<img src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyaTAzcHczZjExNnlvMmF2dWc1cTYxbmg5eXQycHRjZnB2b2ZyaXo5YyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT3i1gnm8BTXgtH6py/giphy.gif">
+<div class="buttons">
+<button class="btn-pink bigger" onclick="go('p8')">Yes</button>
+</div>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page" id="p8">
+<h1>Mmhmm Yessss!<br>
+Now You are trapped with me<br>
+Forever & ever & ever! Ha ha ha haaa 😈</h1>
+<p>Now you gotta stay with this Small-Brained Dumb-Head, Evil - Mad - Crazy - Cracked Guy forever (InshaAllah)</p>
+<img src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyNzVsazJlamc4M3M2Z3B4dnFrYW9tNTR0dWowZjlzZ3BxenI5czJ6OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/lY1F6BJjbRO3m/giphy.gif">
+<div class="buttons">
+<button class="btn-pink" onclick="go('p9')">Ahhhhhhh😣😖😱<b>I'm accepting it</button>
+</div>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="p9">
+<h1>Awww!!! I LOVE YOU MY BABY<br>My Little BABY VAMPIRE 🩷</h1>
+<img src="https://i.ibb.co.com/sdyk5LB0/photo-6087009720309845478-y.jpg">
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="https://files.catbox.moe/9k3w8k.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function go(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById("music").play();
+}
+
+function mergeBaby(){
+    noBaby.style.display="none";
+    yesBaby.textContent="You Are My Baby";
+    yesBaby.className="btn-pink";
+}
+
+function unlock(){
+    if(document.getElementById("pass").value==="31 12 2025"){
+        go('intro');
+    }else alert("😮 Blehh - Wrong date 🚫");
+}
+
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+
+function playMusic(){
+    const music = document.getElementById("music");
+    music.play().catch(err => {
+        // if autoplay blocked on iPhone, show button
+        document.getElementById("playMusicBtn").style.display = "block";
+    });
+}
+
+// Button fallback for iOS autoplay
+document.getElementById("playMusicBtn").addEventListener("click", () => {
+    const music = document.getElementById("music");
+    music.play();
+    document.getElementById("playMusicBtn").style.display="none";
+});
+
+// Ensure looping continues
+document.getElementById("music").addEventListener('ended', () => {
+    const music = document.getElementById("music");
+    music.currentTime = 0;
+    music.play();
+});
+
+const emojis=["💗","💖","💕","✨","🦇","🦋","💖","🌻","🌷","🌸","🍁","🍫","✨","🎀","🎶","✨","🦇",
+"💫","🤍","🖤","🤎","💜","💙","💚","💛","🦇","🧡","❤️","💕","💞","✨","💝","💖","💗","✨","🦇","💌","💗","💖","💕","🦇","🦋","💖","🌻","🌷","🦇","🌸","🍁","🍫","✨","🎀","🎶","💫","🤍","🖤","🤎","💜","💙","💚","💛","🧡","❤️","💕","💞","💝","💖","💗","💌"];
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(18 + Math.random()*22) + "px"; // random size
+    h.style.animationDuration=(4+Math.random()*4)+"s";
+    
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+},300);
+
+</script>
+
+</body>
+</html>
